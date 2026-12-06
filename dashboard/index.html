@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board-wrap">Skip to the board</a>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">TOKEN LAUNCH RADAR &middot; MODEL RADAR-2</p>
+    <h1>Which protocol launches next &mdash; and what would it be worth?</h1>
+    <p class="lede" id="lede">Loading the sealed snapshot&hellip;</p>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="method" aria-label="How the board is priced">
+    <h2>How a row is priced</h2>
+    <p id="method-text"></p>
+    <p class="fine">A protocol <strong>records no token</strong> when its DefiLlama record carries no market cap, no CoinGecko id and no symbol. That is the record's word, not proof it has none. Wrapped, staked and bridged products are never ranked: they are not launches.</p>
+  </section>
+
+  <section class="controls" aria-label="Filter the board">
+    <h2>Find a protocol</h2>
+    <div class="controls-grid">
+      <label>Search <input id="q" type="search" placeholder="Name or slug" autocomplete="off"></label>
+      <label>Category <select id="category"><option value="">All categories</option></select></label>
+      <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+      <label>Minimum TVL
+        <select id="min-tvl">
+          <option value="0">Any TVL</option>
+          <option value="5000000">$5M and up</option>
+          <option value="50000000">$50M and up</option>
+          <option value="100000000">$100M and up</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="implied">Implied value, high to low</option>
+          <option value="tvl">TVL, high to low</option>
+          <option value="growth">7-day growth, high to low</option>
+          <option value="age">Age, oldest first</option>
+          <option value="name">Name, A to Z</option>
+        </select>
+      </label>
+      <label class="check"><input id="watchlist-only" type="checkbox"> Watchlist only</label>
+    </div>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section id="board-wrap" aria-label="The board" tabindex="-1">
+    <h2>The board</h2>
+    <p class="hint">Click any row for its detail view and farm plan. Ranks are the model's claim; the table can be re-sorted above.</p>
+    <p class="count" id="active-filters" hidden></p>
+    <div class="table-scroll">
+      <table id="board">
+        <thead>
+          <tr>
+            <th class="num">Rank</th>
+            <th>Protocol</th>
+            <th>Category</th>
+            <th>Chains</th>
+            <th class="num">TVL</th>
+            <th class="num">7-day</th>
+            <th class="num">Age</th>
+            <th class="num">Implied value</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detail" aria-label="Protocol detail" hidden>
+    <h2 id="detail-title">Protocol detail</h2>
+    <div id="detail-body"></div>
+  </section>
+
+  <section aria-label="Live tokens for comparison">
+    <h2>Already trading &mdash; for comparison, never ranked</h2>
+    <p class="hint">These protocols have a token and a market price. They are the comparables that price the board: each category's multiple is the median market-cap / TVL of its live protocols in this snapshot.</p>
+    <div class="table-scroll">
+      <table id="live">
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Category</th>
+            <th>Chains</th>
+            <th class="num">TVL</th>
+            <th class="num">Market cap</th>
+            <th class="num">7-day</th>
+          </tr>
+        </thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-label="The model's comparables">
+    <h2>Category multiples</h2>
+    <p class="hint">Median market-cap / TVL of live-token protocols per category, from this snapshot. Categories with fewer than three live protocols use the global median.</p>
+    <div class="table-scroll">
+      <table id="multiples">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th class="num">Live comps</th>
+            <th class="num">Multiple</th>
+          </tr>
+        </thead>
+        <tbody id="multiples-body"></tbody>
+      </table>
+    </div>
+    <p class="fine" id="source-note"></p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Token Radar, model radar-2. Implied value is this board's own claim from the sealed snapshot; it is not a prediction that a token will launch, or when. Nothing here is investment advice.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
